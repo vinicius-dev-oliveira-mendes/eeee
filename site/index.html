@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bora sair?</title>
+  <style>
+    body {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      background-color: #ffe6f0;
+      font-family: Arial, sans-serif;
+      text-align: center;
+      overflow: hidden;
+    }
+
+    .texto {
+      font-size: 2rem;
+      font-weight: bold;
+      color: #ff007f;
+      text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.2);
+      border: 3px solid #ff007f;
+      padding: 20px;
+      border-radius: 15px;
+      background: white;
+      margin-bottom: 20px;
+    }
+
+    .convite {
+      font-size: 1.5rem;
+      margin-bottom: 20px;
+    }
+
+    button {
+      padding: 10px 20px;
+      margin: 5px;
+      font-size: 1.2rem;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: 0.3s;
+      position: relative;
+    }
+
+    #sim {
+      background-color: #ff007f;
+      color: white;
+    }
+
+    #nao {
+      background-color: #555;
+      color: white;
+      position: absolute;
+    }
+
+    button:hover {
+      transform: scale(1.1);
+    }
+
+    #resposta {
+      font-size: 1.5rem;
+      font-weight: bold;
+      margin-top: 20px;
+      color: #ff007f;
+    }
+
+    /* corações animados */
+    .heart {
+      position: absolute;
+      font-size: 2rem;
+      color: red;
+      animation: subir 3s linear forwards;
+    }
+
+    @keyframes subir {
+      0% { transform: translateY(0) scale(1); opacity: 1; }
+      50% { transform: translateY(-150px) scale(1.2); opacity: 0.8; }
+      100% { transform: translateY(-300px) scale(0.8); opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="texto">Quer sair comigo? 💖</div>
+
+  <div class="convite">
+    <button id="sim">Sim 😍</button>
+    <button id="nao">Não 😢</button>
+  </div>
+
+  <div id="resposta"></div>
+
+  <script>
+    const botaoSim = document.getElementById("sim");
+    const botaoNao = document.getElementById("nao");
+    const resposta = document.getElementById("resposta");
+
+    // Clique no "Sim"
+    botaoSim.addEventListener("click", () => {
+      resposta.innerHTML = "VOU TE DAR UM ABRAÇO DE URSO";
+      // solta corações
+      for (let i = 0; i < 10; i++) {
+        criarCoracao();
+      }
+    });
+
+    // Botão "Não" foge do mouse
+    botaoNao.addEventListener("mouseover", () => {
+      const largura = window.innerWidth - botaoNao.offsetWidth;
+      const altura = window.innerHeight - botaoNao.offsetHeight;
+
+      const x = Math.floor(Math.random() * largura);
+      const y = Math.floor(Math.random() * altura);
+
+      botaoNao.style.left = `${x}px`;
+      botaoNao.style.top = `${y}px`;
+    });
+
+    // Função para criar corações animados
+    function criarCoracao() {
+      const coracao = document.createElement("div");
+      coracao.classList.add("heart");
+      coracao.innerHTML = "❤️";
+
+      // posição inicial aleatória
+      coracao.style.left = Math.random() * window.innerWidth + "px";
+      coracao.style.top = window.innerHeight - 50 + "px";
+
+      document.body.appendChild(coracao);
+
+      // remove depois da animação
+      setTimeout(() => {
+        coracao.remove();
+      }, 3000);
+    }
+  </script>
+</body>
+</html>
